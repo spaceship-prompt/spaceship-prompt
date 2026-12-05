@@ -134,7 +134,7 @@ Symlink `spaceship.zsh-theme` to your oh-my-zsh custom themes directory:
 ln -s "$ZSH_CUSTOM/themes/spaceship-prompt/spaceship.zsh-theme" "$ZSH_CUSTOM/themes/spaceship.zsh-theme"
 ```
 
-Set `ZSH_THEME="spaceship"` in your `.zshrc`.
+Set `ZSH_THEME="spaceship"` in your `.zshrc` before the line that sources `oh-my-zsh.sh`. Oh My Zsh reads `ZSH_THEME` while sourcing that file, so setting it afterward has no effect on the loaded theme.
 </details>
 
 <details>
