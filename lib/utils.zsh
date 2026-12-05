@@ -117,10 +117,16 @@ spaceship::displaytime() {
 
   [[ -z "$precision" ]] && precision=1
 
-  integer D=$((duration/60/60/24))
-  integer H=$((duration/60/60%24))
-  integer M=$((duration/60%60))
-  local S=$((duration%60))
+  # Round to the requested precision before splitting the duration into units,
+  # otherwise e.g. 59.96 seconds is displayed as "60.0s" instead of "1m 0.0s"
+  integer scale=$(( 10 ** precision ))
+  integer total=$(( duration * scale + 0.5 ))
+  integer seconds=$(( total / scale ))
+
+  integer D=$((seconds/60/60/24))
+  integer H=$((seconds/60/60%24))
+  integer M=$((seconds/60%60))
+  local S=$(( (total % (60 * scale)) / (scale * 1.0) ))
 
   [[ $D > 0 ]] && printf '%dd ' $D
   [[ $H > 0 ]] && printf '%dh ' $H
