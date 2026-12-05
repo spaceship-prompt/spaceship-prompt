@@ -155,6 +155,17 @@ test_displaytime() {
   assertEquals "$expected" "$actual"
 }
 
+test_displaytime_rounding() {
+  local LC_NUMERIC="en_US.UTF-8"
+
+  assertEquals "round up to the next minute" "1m 0.0s" "$(spaceship::displaytime 59.96)"
+  assertEquals "round up within minutes" "2m 0.0s" "$(spaceship::displaytime 119.97)"
+  assertEquals "round up to the next hour" "1h 0.0s" "$(spaceship::displaytime 3599.99)"
+  assertEquals "round up to the next day" "1d 0.00s" "$(spaceship::displaytime 86399.996 2)"
+  assertEquals "no rounding needed" "1m 1.5s" "$(spaceship::displaytime 61.5)"
+  assertEquals "zero precision" "1m 0s" "$(spaceship::displaytime 59.6 0)"
+}
+
 test_union() {
   local arr1=('a' 'b' 'c') arr2=('b' 'c' 'd') arr3=('c' 'd' 'e')
   local expected=('a' 'b' 'c' 'd' 'e')
