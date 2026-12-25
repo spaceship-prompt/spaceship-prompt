@@ -97,6 +97,7 @@ nav:
         - Ruby (ruby): sections/ruby.md
         - Rust (rust): sections/rust.md
         - Scala (scala): sections/scala.md
+        - Singularity (singularity): sections/singularity.md
         - Sudo (sudo): sections/sudo.md
         - Swift (swift): sections/swift.md
         - swiftenv (swiftenv): sections/swiftenv.md
