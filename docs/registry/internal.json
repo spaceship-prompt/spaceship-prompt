@@ -314,6 +314,12 @@
       "internal": true
     },
     {
+      "name": "singularity",
+      "url": "https://spaceship-prompt.sh/sections/singularity",
+      "description": "The active Singularity container name.",
+      "internal": true
+    },
+    {
       "name": "swift",
       "url": "https://spaceship-prompt.sh/sections/swift",
       "description": "The Swift version.",
