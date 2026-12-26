@@ -20,13 +20,13 @@ setUp() {
   EXTRACT_ARG0=""
   EXTRACT_ARG1=""
 
-  unfunction python 2>/dev/null || true
+  unfunction python3 2>/dev/null || true
   unfunction ruby 2>/dev/null || true
   unfunction node 2>/dev/null || true
 }
 
 tearDown() {
-  unfunction python 2>/dev/null || true
+  unfunction python3 2>/dev/null || true
   unfunction ruby 2>/dev/null || true
   unfunction node 2>/dev/null || true
 }
@@ -38,7 +38,7 @@ tearDown() {
 test_python_json_passes_file_as_argv() {
   local file="$SHUNIT_TMPDIR/foo'+\`touch PWNED\`+'/package.json"
 
-  python() {
+  python3() {
     EXTRACT_ARG0="$1"
     EXTRACT_CODE="$2"
     EXTRACT_FILE="$3"
@@ -47,12 +47,30 @@ test_python_json_passes_file_as_argv() {
 
   spaceship::extract::python::json "$file" version >/dev/null
 
-  assertEquals "should use python -c" "-c" "$EXTRACT_ARG0"
+  assertEquals "should use python3 -c" "-c" "$EXTRACT_ARG0"
   assertEquals "should pass the file as argv" "$file" "$EXTRACT_FILE"
   assertEquals "should reference argv in the script" \
     true "$([[ "$EXTRACT_CODE" == *'sys.argv[1]'* ]] && print true || print false)"
   assertEquals "should not interpolate the file into the script" \
     false "$([[ "$EXTRACT_CODE" == *"$file"* ]] && print true || print false)"
+}
+
+test_python_json_prints_nothing_for_missing_keys() {
+  local file="$SHUNIT_TMPDIR/package.json"
+  print -r -- '{"name": "spaceship", "author": {"name": "Jane"}}' > "$file"
+
+  assertEquals "should read a nested key" \
+    "Jane" "$(spaceship::extract::python::json "$file" version author.name)"
+  assertEquals "should print nothing when no key is found" \
+    "" "$(spaceship::extract::python::json "$file" version author.email)"
+}
+
+test_python_json_prints_booleans_in_lowercase() {
+  local file="$SHUNIT_TMPDIR/package.json"
+  print -r -- '{"private": true}' > "$file"
+
+  assertEquals "should print true like jq does" \
+    "true" "$(spaceship::extract::python::json "$file" private)"
 }
 
 test_ruby_json_passes_file_as_argv() {

@@ -8,7 +8,7 @@
 spaceship::extract::python() {
   local imports=$1 load=$2 file=$3; shift 3
   local keys=("$@")
-  python -c "import sys, $imports, functools; data=$load; print(next(filter(None, map(lambda key: functools.reduce(lambda obj, key: obj[key] if key in obj else {}, key.split('.'), data), ['${(j|','|)keys}'])), None))" "$file" 2>/dev/null
+  python3 -c "import sys, $imports, functools; data=$load; value=next(filter(None, map(lambda key: functools.reduce(lambda obj, key: obj[key] if key in obj else {}, key.split('.'), data), ['${(j|','|)keys}'])), ''); print('true' if value is True else value)" "$file" 2>/dev/null
 }
 
 spaceship::extract::python::yaml() {
