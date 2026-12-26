@@ -193,8 +193,8 @@ spaceship::extract --json package.json "author.name"
 
 It needs the following tools for reading data files:
 
-* JSON — [`jq`](https://stedolan.github.io/jq/), [`yq`](https://mikefarah.gitbook.io/yq/) or [`python-yq`](https://kislyuk.github.io/yq/), [`python`](https://www.python.org/), [`node`](https://nodejs.org/)
-* YAML — [`yq`](https://mikefarah.gitbook.io/yq/) or [`python-yq`](https://kislyuk.github.io/yq/), [`python`](https://www.python.org/)
+* JSON — [`jq`](https://stedolan.github.io/jq/), [`yq`](https://mikefarah.gitbook.io/yq/) or [`python-yq`](https://kislyuk.github.io/yq/), [`python3`](https://www.python.org/), [`node`](https://nodejs.org/)
+* YAML — [`yq`](https://mikefarah.gitbook.io/yq/) or [`python-yq`](https://kislyuk.github.io/yq/), [`python3`](https://www.python.org/)
 * TOML — `tomlq` (comes with [`python-yq`](https://kislyuk.github.io/yq/))
 * XML — `xq` (comes with [`python-yq`](https://kislyuk.github.io/yq/))
 
